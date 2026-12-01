@@ -1,12 +1,12 @@
 #!/bin/bash
 # Sets the terminal title (Zed shows it as the thread name):
-#   chat waits on you -> "[𝙰𝙲𝚃𝙸𝙾𝙽] <chat>"  (Unicode monospace letters)
+#   chat waits on you -> "🅐🅒🅣🅘🅞🅝 <chat>"  (negative circled letters, no emoji forms)
 #   chat is working   -> "<chat>"
 input=$(cat)
 source ~/.claude/hooks/lib.sh
 
 case $(field .hook_event_name) in
-  Stop|Notification) prefix="[𝙰𝙲𝚃𝙸𝙾𝙽] " ;;
+  Stop|Notification) prefix="🅐🅒🅣🅘🅞🅝 " ;;
   *)                 prefix="" ;;
 esac
 
