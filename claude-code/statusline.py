@@ -48,7 +48,9 @@ def agent_row(data):
     pct = (data.get("context_window") or {}).get("used_percentage")
     if pct is not None:
         items.append(c(DIM, "context ") + bar(pct, 50, 80) + " " + str(round(pct)) + "%")
-    return row(ICONS["Agent"] + " Agent", c(MODEL_COLORS.get(family, BLUE), name), items)
+    # Who pays: claude-gw sets CLAUDE_GW=1 and bills the Vercel gateway key.
+    payer = c(YELLOW, "GATEWAY") if os.environ.get("CLAUDE_GW") else c(GREEN, "TEAM")
+    return row(ICONS["Agent"] + " Agent", payer + " " + c(MODEL_COLORS.get(family, BLUE), name), items)
 
 
 def usage_row(data):
