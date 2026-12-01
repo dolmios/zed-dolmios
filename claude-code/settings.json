@@ -21,10 +21,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/notify.sh"
-          },
-          {
-            "type": "command",
             "command": "~/.claude/hooks/title.sh"
           }
         ]
@@ -33,10 +29,6 @@
     "Stop": [
       {
         "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/notify.sh"
-          },
           {
             "type": "command",
             "command": "~/.claude/hooks/title.sh"
@@ -99,5 +91,6 @@
   "voiceEnabled": true,
   "env": {
     "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
-  }
+  },
+  "preferredNotifChannel": "terminal_bell"
 }

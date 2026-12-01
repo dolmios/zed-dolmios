@@ -23,8 +23,8 @@ ln -sf "$REPO/settings.json" "$CLAUDE/settings.json"
 ln -sf "$REPO/statusline-command.sh" "$CLAUDE/statusline-command.sh"
 chmod +x "$REPO/statusline-command.sh"
 
-# Hooks: notify.sh (macOS notifications), title.sh (Zed thread titles), lib.sh (shared)
-for f in notify.sh title.sh lib.sh; do
+# Hooks: title.sh (Zed thread titles), lib.sh (shared)
+for f in title.sh lib.sh; do
   ln -sf "$REPO/hooks/$f" "$CLAUDE/hooks/$f"
 done
 
