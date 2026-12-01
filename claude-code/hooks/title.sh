@@ -1,12 +1,14 @@
 #!/bin/bash
 # Sets the terminal title (Zed shows it as the thread name):
-#   chat waits on you -> "🅐🅒🅣🅘🅞🅝 <chat>"  (negative circled letters, no emoji forms)
+#   chat waits on you -> "⚑ <chat>"
 #   chat is working   -> "<chat>"
+# A thread renamed in Zed keeps its name but takes a symbols-only prefix from this title
+# (agent_ui terminal_title_prefix). Any letter in the prefix, even styled Unicode, drops it.
 input=$(cat)
 source ~/.claude/hooks/lib.sh
 
 case $(field .hook_event_name) in
-  Stop|Notification) prefix="🅐🅒🅣🅘🅞🅝 " ;;
+  Stop|Notification) prefix="⚑ " ;;
   *)                 prefix="" ;;
 esac
 
