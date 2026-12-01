@@ -11,7 +11,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE="$HOME/.claude"
 
-mkdir -p "$CLAUDE/themes"
+mkdir -p "$CLAUDE/themes" "$CLAUDE/hooks"
 
 # Themes (read-only from Claude's side — safe to symlink)
 for f in dolmios-light-soft dolmios-dark-soft dolmios-midnight; do
@@ -23,8 +23,13 @@ ln -sf "$REPO/settings.json" "$CLAUDE/settings.json"
 ln -sf "$REPO/statusline-command.sh" "$CLAUDE/statusline-command.sh"
 chmod +x "$REPO/statusline-command.sh"
 
+# Hooks: notify.sh (macOS notifications), title.sh (Zed thread titles), lib.sh (shared)
+for f in notify.sh title.sh lib.sh; do
+  ln -sf "$REPO/hooks/$f" "$CLAUDE/hooks/$f"
+done
+
 echo "Linked into ~/.claude:"
-ls -la "$CLAUDE/settings.json" "$CLAUDE/statusline-command.sh" "$CLAUDE/themes/"
+ls -la "$CLAUDE/settings.json" "$CLAUDE/statusline-command.sh" "$CLAUDE/themes/" "$CLAUDE/hooks/"
 
 cat <<'EOF'
 

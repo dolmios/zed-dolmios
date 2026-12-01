@@ -1,16 +1,91 @@
 {
-  "model": "opus[1m]",
+  "cleanupPeriodDays": 90,
   "skillOverrides": {
     "artifact-design": "off"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/notify.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/title.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/notify.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/title.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/title.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/title.sh"
+          }
+        ]
+      }
+    ]
   },
   "statusLine": {
     "type": "command",
     "command": "python3 /Users/dolmios/.claude/statusline.py"
   },
+  "footerLinksRegexes": [
+    {
+      "type": "regex",
+      "pattern": "\\b(?<key>(?:GH|GHRM)-\\d+)\\b",
+      "url": "https://linear.app/grant-help/issue/{key}",
+      "label": "{key}"
+    }
+  ],
   "enabledPlugins": {
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": false,
+    "render@claude-plugins-official": false,
+    "typescript-lsp@claude-plugins-official": false
   },
-  "effortLevel": "medium",
+  "viewMode": "focus",
+  "effortLevel": "high",
+  "autoCompactWindow": 1000000,
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
@@ -18,7 +93,11 @@
   },
   "skipWorkflowUsageWarning": true,
   "theme": "custom:dolmios-light-soft",
+  "autoCompactEnabled": false,
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "env": {
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
+  }
 }
