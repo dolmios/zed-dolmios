@@ -31,6 +31,10 @@ ln -s ~/GitHub/zed-dolmios/themes/zed-dolmios.json ~/.config/zed/themes/zed-dolm
 
 See [`claude-code/README.md`](./claude-code/README.md). Symlinks the three companion JSONs into `~/.claude/themes/` for hot-reload, then pick via `/theme` inside Claude Code. Requires Claude Code v2.1.118 or later.
 
+## Spotify player
+
+See [`spotify/README.md`](./spotify/README.md). A now-playing card with controls and listening history for a Zed terminal tab. macOS only.
+
 ## Palette
 
 ### dolmios (light, soft)
